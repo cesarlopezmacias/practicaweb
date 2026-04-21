@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurante Elegante</title>
+<style>
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background:#f5f5f5;
+}
+header{
+  background:#8b0000;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+nav{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  background:#600000;
+  padding:10px;
+}
+nav button{
+  background:white;
+  border:none;
+  padding:10px 15px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.section{
+  display:none;
+  padding:30px;
+}
+.active{
+  display:block;
+}
+.grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap:20px;
+}
+.card{
+  background:white;
+  border-radius:12px;
+  padding:15px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  text-align:center;
+}
+.card img{
+  width:100%;
+  border-radius:10px;
+}
+.price{
+  color:#8b0000;
+  font-weight:bold;
+  margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Restaurante Delicia 🍽️</h1>
+<p>Elige tu menú con un clic</p>
+</header>
+
+<nav>
+<button onclick="mostrar('desayuno')">Desayuno</button>
+<button onclick="mostrar('comida')">Comida</button>
+<button onclick="mostrar('jugos')">Jugos</button>
+</nav>
+
+<section id="desayuno" class="section active">
+<h2>Desayunos</h2>
+<div class="grid">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0">
+<h3>Café con pan</h3>
+<p class="price">Bs 10</p>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1525351484163-7529414344d8">
+<h3>Huevos con tostadas</h3>
+<p class="price">Bs 15</p>
+</div>
+</div>
+</section>
+
+<section id="comida" class="section">
+<h2>Comidas</h2>
+<div class="grid">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c">
+<h3>Pollo a la plancha</h3>
+<p class="price">Bs 25</p>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1604908176997-4311d0e32d65">
+<h3>Hamburguesa</h3>
+<p class="price">Bs 20</p>
+</div>
+</div>
+</section>
+
+<section id="jugos" class="section">
+<h2>Jugos</h2>
+<div class="grid">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1553530666-ba11a7da3888">
+<h3>Jugo de naranja</h3>
+<p class="price">Bs 8</p>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1577805947697-89e18249d767">
+<h3>Jugo de frutilla</h3>
+<p class="price">Bs 10</p>
+</div>
+</div>
+</section>
+
+<script>
+function mostrar(seccion){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(seccion).classList.add('active');
+}
+</script>
+
+</body>
+</html>
